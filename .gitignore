@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+
+# Build Output
+dist/
+build/
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+
+# Uploads
+uploads/
+
+# Redis Dump
+dump.rdb
+
+# PM2
+.pm2/
+

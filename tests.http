@@ -1,0 +1,111 @@
+@baseUrl = http://localhost:3000/api
+@authToken = {{login.response.body.token}}
+
+### ---------------- AUTHENTICATION ----------------
+
+### 1. Register Admin (Run once)
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin User",
+  "email": "admin@example.com",
+  "password": "password123",
+  "role": "admin"
+}
+
+### 2. Login (Run to get token)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+### 3. Get Current User
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{authToken}}
+
+
+### ---------------- SUBSCRIBERS ----------------
+
+### 4. Create Subscriber
+POST {{baseUrl}}/subscribers
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "email": "gadangjatumahiswara@gmail.com",
+  "firstName": "Gadang",
+  "lastName": "Mahiswara",
+  "tags": ["newsletter", "vip"]
+}
+
+### 5. List Subscribers
+GET {{baseUrl}}/subscribers
+Authorization: Bearer {{authToken}}
+
+### 6. Get Subscriber by ID (Replace ID)
+@subscriberId = 65c...
+GET {{baseUrl}}/subscribers/{{subscriberId}}
+Authorization: Bearer {{authToken}}
+
+
+### ---------------- CAMPAIGNS ----------------
+
+### 7. Create Campaign
+# @name createCampaign
+POST {{baseUrl}}/campaigns
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Welcome Newsletter",
+  "subject": "Welcome to MailFlow!",
+  "fromName": "MailFlow Team",
+  "fromEmail": "onboarding@resend.dev",
+  "bodyHtml": "<h1>Hi {{firstName}}!</h1><p>Thanks for joining. Check our <a href='https://example.com'>website</a>.</p>",
+  "targetType": "all"
+}
+
+@campaignId = {{createCampaign.response.body._id}}
+
+### 8. Send Campaign
+POST {{baseUrl}}/campaigns/{{campaignId}}/send
+Authorization: Bearer {{authToken}}
+
+### 9. Get Campaign Stats
+GET {{baseUrl}}/campaigns/{{campaignId}}
+Authorization: Bearer {{authToken}}
+
+### 10. Get Campaign Logs
+GET {{baseUrl}}/campaigns/{{campaignId}}/logs
+Authorization: Bearer {{authToken}}
+
+
+### ---------------- TEMPLATES ----------------
+
+### 11. Create Template
+POST {{baseUrl}}/templates
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Standard Layout",
+  "subject": "Monthly Update",
+  "bodyHtml": "<html><body>{{content}}</body></html>"
+}
+
+### 12. List Templates
+GET {{baseUrl}}/templates
+Authorization: Bearer {{authToken}}
+
+
+### ---------------- ANALYTICS ----------------
+
+### 13. Get Dashboard Overview
+GET {{baseUrl}}/analytics/dashboard
+Authorization: Bearer {{authToken}}
